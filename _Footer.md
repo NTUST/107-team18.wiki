@@ -1,0 +1,1 @@
+Copyright © [Alpha](https://about.me/shengfong), [Sheiun](https://github.com/sheiun/).  All rights reserved.
