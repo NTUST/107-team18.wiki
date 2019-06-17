@@ -1,0 +1,18 @@
+```yaml
+version: '3'
+services:
+  app:
+    build: ./app
+  server:
+    image: abiosoft/caddy:no-stats
+    links:
+      - app:app
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./caddy:/root/.caddy
+      - ./Caddyfile:/etc/Caddyfile
+    depends_on:
+      - app
+```
