@@ -16,6 +16,7 @@ services:
       - ./caddy:/root/.caddy
       - ./Caddyfile:/etc/Caddyfile
       - ./app/static:/static
+      - ./app:/app
     depends_on:
       - app
 ```
