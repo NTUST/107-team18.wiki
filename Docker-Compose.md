@@ -15,6 +15,7 @@ services:
     volumes:
       - ./caddy:/root/.caddy
       - ./Caddyfile:/etc/Caddyfile
+      - ./app/static:/static
     depends_on:
       - app
 ```
