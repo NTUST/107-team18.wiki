@@ -3,6 +3,8 @@ version: '3'
 services:
   app:
     build: ./app
+  volumes:
+      - ./app:/app
   server:
     image: abiosoft/caddy:no-stats
     links:
