@@ -9,7 +9,7 @@ version: '3'
 services:
   coper-files:
     build: ./coper-files
-  volumes:
+    volumes:
       - ./coper-files:/app
   server:
     image: abiosoft/caddy:no-stats
@@ -22,7 +22,7 @@ services:
       - ./caddy:/root/.caddy
       - ./Caddyfile:/etc/Caddyfile
       - ./coper-files/static:/static
-      - ./coper-files:/app
+      - ./coper-files:/coper-files
     depends_on:
       - coper-files
 ```
