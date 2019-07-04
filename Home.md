@@ -7,32 +7,32 @@ Welcome to the 107-team18 wiki!
 ```yaml
 version: '3'
 services:
-  app:
-    build: ./app
+  coper-files:
+    build: ./coper-files
   volumes:
-      - ./app:/app
+      - ./coper-files:/app
   server:
     image: abiosoft/caddy:no-stats
     links:
-      - app:app
+      - coper-files:coper-files
     ports:
       - "80:80"
       - "443:443"
     volumes:
       - ./caddy:/root/.caddy
       - ./Caddyfile:/etc/Caddyfile
-      - ./app/static:/static
-      - ./app:/app
+      - ./coper-files/static:/static
+      - ./coper-files:/app
     depends_on:
-      - app
+      - coper-files
 ```
 
 ## Caddyfile
 
 ```caddyfile
 coper-files.sheiun.me {
-    root /app
-    proxy / app:8787 {
+    root /coper-files
+    proxy / coper-files:8787 {
         transparent
         except /static
     }
